@@ -1,0 +1,12 @@
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*.bak
+*~
+
+# IDE
+.vscode/
+.idea/

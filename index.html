@@ -1,0 +1,2161 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark" data-time="day">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+    <title>Новая вкладка</title>
+    <script>
+        // Применяем тему и время суток до отрисовки страницы, чтобы избежать мерцания
+        (function () {
+            function phaseByHour(h) {
+                if (h >= 5 && h < 11) return 'dawn';
+                if (h >= 11 && h < 18) return 'day';
+                if (h >= 18 && h < 23) return 'evening';
+                return 'night';
+            }
+            var timeMode = 'auto';
+            try {
+                var raw = localStorage.getItem('test2_settings');
+                if (raw) {
+                    var parsed = JSON.parse(raw);
+                    if (parsed && (parsed.theme === 'dark' || parsed.theme === 'light')) {
+                        document.documentElement.setAttribute('data-theme', parsed.theme);
+                    }
+                    if (parsed && ['auto', 'dawn', 'day', 'evening', 'night'].indexOf(parsed.timeMode) !== -1) {
+                        timeMode = parsed.timeMode;
+                    }
+                }
+            } catch (e) {}
+            var phase = timeMode === 'auto' ? phaseByHour(new Date().getHours()) : timeMode;
+            document.documentElement.setAttribute('data-time', phase);
+        })();
+    </script>
+    <style>
+        :root,
+        :root[data-theme="dark"] {
+            --bg-gradient:
+                radial-gradient(ellipse 80% 60% at 15% 15%, rgba(44, 72, 118, 0.34) 0%, transparent 65%),
+                radial-gradient(ellipse 70% 55% at 85% 20%, rgba(82, 52, 108, 0.26) 0%, transparent 60%),
+                radial-gradient(ellipse 75% 65% at 50% 95%, rgba(28, 76, 88, 0.28) 0%, transparent 65%),
+                linear-gradient(160deg, #070a0f 0%, #0d121b 50%, #111824 100%);
+            --blob-1: rgba(74, 110, 168, 0.28);
+            --blob-2: rgba(114, 78, 148, 0.24);
+            --blob-3: rgba(54, 122, 134, 0.24);
+            --aurora-1: rgba(68, 112, 166, 0.14);
+            --aurora-2: rgba(108, 74, 146, 0.12);
+            --aurora-3: rgba(46, 120, 130, 0.12);
+            --grid-dot: rgba(216, 222, 233, 0.08);
+            --vignette-edge: rgba(4, 6, 10, 0.55);
+            --noise-opacity: 0.035;
+
+            --card-bg: rgba(16, 21, 31, 0.68);
+            --card-border: rgba(255, 255, 255, 0.09);
+            --card-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
+
+            --text-primary: #d8dee9;
+            --text-secondary: rgba(216, 222, 233, 0.68);
+            --text-muted: rgba(216, 222, 233, 0.48);
+            --clock-shadow: 0 0 18px rgba(216, 222, 233, 0.08);
+
+            --surface-bg: rgba(255, 255, 255, 0.05);
+            --surface-bg-hover: rgba(255, 255, 255, 0.09);
+            --surface-bg-focus: rgba(255, 255, 255, 0.09);
+            --surface-border: rgba(255, 255, 255, 0.1);
+            --surface-border-focus: rgba(216, 222, 233, 0.28);
+            --focus-shadow: 0 0 24px rgba(0, 0, 0, 0.25);
+
+            --kbd-bg: rgba(255, 255, 255, 0.1);
+            --danger-color: #e07a7a;
+            --accent-bg: rgba(125, 155, 200, 0.22);
+            --accent-border: rgba(125, 155, 200, 0.45);
+            --accent-text: #e2e8f0;
+
+            --modal-backdrop: rgba(6, 8, 12, 0.65);
+            --modal-bg: #151b26;
+            --modal-border: rgba(255, 255, 255, 0.1);
+
+            --rain-color: rgba(205, 215, 230, 0.45);
+            --snow-color: rgba(220, 228, 240, 0.65);
+            --lightning-color: 210, 220, 235;
+
+            --sun-color: #d8c8a2;
+            --sun-halo: rgba(216, 200, 162, 0.22);
+            --moon-color: #d4deec;
+            --moon-halo: rgba(185, 205, 235, 0.2);
+            --cloud-color: rgba(190, 206, 226, 0.14);
+            --bird-color: rgba(205, 218, 235, 0.45);
+            --star-color: rgba(225, 233, 245, 0.8);
+            --hill-far: #182334;
+            --hill-mid: #111a28;
+            --hill-near: #0a101a;
+            --horizon-glow: rgba(68, 108, 158, 0.18);
+        }
+
+        :root[data-theme="dark"][data-time="dawn"] {
+            --bg-gradient:
+                radial-gradient(ellipse 75% 55% at 18% 82%, rgba(194, 126, 92, 0.28) 0%, transparent 65%),
+                radial-gradient(ellipse 70% 55% at 75% 22%, rgba(74, 86, 128, 0.26) 0%, transparent 62%),
+                linear-gradient(170deg, #0b101b 0%, #151c2c 52%, #241e29 100%);
+            --blob-1: rgba(186, 122, 92, 0.24);
+            --blob-2: rgba(94, 106, 152, 0.22);
+            --blob-3: rgba(154, 104, 114, 0.2);
+            --aurora-1: rgba(188, 128, 96, 0.14);
+            --aurora-2: rgba(92, 106, 150, 0.12);
+            --aurora-3: rgba(164, 116, 110, 0.12);
+            --sun-color: #d49e74;
+            --sun-halo: rgba(212, 158, 116, 0.3);
+            --cloud-color: rgba(218, 182, 162, 0.15);
+            --bird-color: rgba(218, 190, 174, 0.48);
+            --hill-far: #24212e;
+            --hill-mid: #191824;
+            --hill-near: #101019;
+            --horizon-glow: rgba(202, 134, 96, 0.28);
+        }
+
+        :root[data-theme="dark"][data-time="day"] {
+            --bg-gradient:
+                radial-gradient(ellipse 75% 55% at 82% 20%, rgba(110, 150, 192, 0.26) 0%, transparent 62%),
+                radial-gradient(ellipse 75% 60% at 25% 75%, rgba(44, 88, 112, 0.24) 0%, transparent 65%),
+                linear-gradient(165deg, #0b131e 0%, #132030 52%, #18293b 100%);
+            --blob-1: rgba(88, 136, 178, 0.24);
+            --blob-2: rgba(68, 116, 136, 0.22);
+            --blob-3: rgba(112, 144, 176, 0.2);
+            --sun-color: #dcd0ac;
+            --sun-halo: rgba(220, 208, 172, 0.24);
+            --cloud-color: rgba(205, 220, 238, 0.16);
+            --bird-color: rgba(210, 224, 240, 0.48);
+            --hill-far: #1b2d40;
+            --hill-mid: #132232;
+            --hill-near: #0c1722;
+            --horizon-glow: rgba(102, 152, 192, 0.2);
+        }
+
+        :root[data-theme="dark"][data-time="evening"] {
+            --bg-gradient:
+                radial-gradient(ellipse 75% 55% at 82% 84%, rgba(182, 102, 108, 0.28) 0%, transparent 64%),
+                radial-gradient(ellipse 70% 55% at 20% 20%, rgba(74, 58, 108, 0.28) 0%, transparent 62%),
+                linear-gradient(170deg, #0b0b16 0%, #171426 52%, #241926 100%);
+            --blob-1: rgba(118, 76, 138, 0.24);
+            --blob-2: rgba(176, 98, 106, 0.24);
+            --blob-3: rgba(146, 86, 120, 0.2);
+            --aurora-1: rgba(116, 74, 138, 0.14);
+            --aurora-2: rgba(180, 102, 108, 0.14);
+            --aurora-3: rgba(92, 74, 128, 0.12);
+            --sun-color: #cb867a;
+            --sun-halo: rgba(203, 134, 122, 0.28);
+            --cloud-color: rgba(208, 166, 180, 0.14);
+            --bird-color: rgba(212, 178, 190, 0.42);
+            --hill-far: #251b2b;
+            --hill-mid: #191321;
+            --hill-near: #100c16;
+            --horizon-glow: rgba(184, 104, 112, 0.26);
+        }
+
+        :root[data-theme="dark"][data-time="night"] {
+            --bg-gradient:
+                radial-gradient(ellipse 65% 50% at 84% 16%, rgba(112, 140, 188, 0.18) 0%, transparent 62%),
+                radial-gradient(ellipse 75% 60% at 25% 85%, rgba(28, 52, 82, 0.25) 0%, transparent 65%),
+                linear-gradient(170deg, #05070c 0%, #090d16 55%, #0d1320 100%);
+            --blob-1: rgba(54, 82, 128, 0.22);
+            --blob-2: rgba(74, 58, 108, 0.2);
+            --blob-3: rgba(34, 72, 92, 0.2);
+            --cloud-color: rgba(155, 175, 205, 0.08);
+            --hill-far: #111927;
+            --hill-mid: #0b111c;
+            --hill-near: #060910;
+            --horizon-glow: rgba(74, 106, 154, 0.14);
+        }
+
+        :root[data-theme="light"] {
+            --bg-gradient:
+                radial-gradient(ellipse 80% 60% at 15% 18%, rgba(148, 178, 212, 0.48) 0%, transparent 65%),
+                radial-gradient(ellipse 70% 55% at 86% 22%, rgba(198, 174, 204, 0.40) 0%, transparent 60%),
+                radial-gradient(ellipse 75% 65% at 50% 92%, rgba(154, 194, 190, 0.38) 0%, transparent 65%),
+                linear-gradient(160deg, #d3dae3 0%, #dce2ea 50%, #cfd7e2 100%);
+            --blob-1: rgba(132, 166, 204, 0.34);
+            --blob-2: rgba(184, 156, 194, 0.30);
+            --blob-3: rgba(136, 182, 180, 0.30);
+            --aurora-1: rgba(124, 162, 204, 0.18);
+            --aurora-2: rgba(180, 148, 190, 0.16);
+            --aurora-3: rgba(126, 176, 174, 0.16);
+            --grid-dot: rgba(36, 44, 55, 0.09);
+            --vignette-edge: rgba(120, 134, 154, 0.22);
+            --noise-opacity: 0.025;
+
+            --card-bg: rgba(242, 245, 248, 0.66);
+            --card-border: rgba(30, 41, 59, 0.11);
+            --card-shadow: 0 22px 50px rgba(15, 23, 42, 0.1);
+
+            --text-primary: #242c37;
+            --text-secondary: rgba(36, 44, 55, 0.7);
+            --text-muted: rgba(36, 44, 55, 0.5);
+            --clock-shadow: none;
+
+            --surface-bg: rgba(255, 255, 255, 0.45);
+            --surface-bg-hover: rgba(255, 255, 255, 0.68);
+            --surface-bg-focus: rgba(255, 255, 255, 0.78);
+            --surface-border: rgba(36, 44, 55, 0.12);
+            --surface-border-focus: rgba(36, 44, 55, 0.3);
+            --focus-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+
+            --kbd-bg: rgba(36, 44, 55, 0.09);
+            --danger-color: #c25151;
+            --accent-bg: rgba(65, 92, 130, 0.16);
+            --accent-border: rgba(65, 92, 130, 0.42);
+            --accent-text: #1c2430;
+
+            --modal-backdrop: rgba(30, 41, 59, 0.35);
+            --modal-bg: #e7ecf2;
+            --modal-border: rgba(36, 44, 55, 0.14);
+
+            --rain-color: rgba(65, 85, 110, 0.35);
+            --snow-color: rgba(255, 255, 255, 0.72);
+            --lightning-color: 240, 244, 248;
+
+            --sun-color: #dfd2ac;
+            --sun-halo: rgba(223, 210, 172, 0.45);
+            --moon-color: #eef2f7;
+            --moon-halo: rgba(235, 242, 252, 0.38);
+            --cloud-color: rgba(255, 255, 255, 0.48);
+            --bird-color: rgba(56, 72, 92, 0.45);
+            --star-color: rgba(255, 255, 255, 0.82);
+            --hill-far: #a8b8ca;
+            --hill-mid: #92a4b8;
+            --hill-near: #7b8fa6;
+            --horizon-glow: rgba(164, 192, 220, 0.36);
+        }
+
+        :root[data-theme="light"][data-time="dawn"] {
+            --bg-gradient:
+                radial-gradient(ellipse 75% 55% at 18% 82%, rgba(224, 174, 142, 0.46) 0%, transparent 65%),
+                radial-gradient(ellipse 70% 55% at 75% 22%, rgba(166, 182, 208, 0.4) 0%, transparent 62%),
+                linear-gradient(170deg, #cfd6e0 0%, #dcd8dc 52%, #e0d4ce 100%);
+            --blob-1: rgba(214, 168, 142, 0.34);
+            --blob-2: rgba(166, 182, 208, 0.3);
+            --blob-3: rgba(198, 166, 176, 0.28);
+            --sun-color: #dca67c;
+            --sun-halo: rgba(224, 176, 138, 0.5);
+            --cloud-color: rgba(250, 240, 234, 0.55);
+            --bird-color: rgba(78, 72, 82, 0.45);
+            --hill-far: #b8afb8;
+            --hill-mid: #a099a6;
+            --hill-near: #878292;
+            --horizon-glow: rgba(224, 172, 138, 0.46);
+        }
+
+        :root[data-theme="light"][data-time="day"] {
+            --bg-gradient:
+                radial-gradient(ellipse 80% 60% at 80% 20%, rgba(154, 188, 220, 0.48) 0%, transparent 65%),
+                radial-gradient(ellipse 75% 65% at 25% 85%, rgba(164, 202, 198, 0.38) 0%, transparent 65%),
+                linear-gradient(165deg, #cbd6e2 0%, #d8e1eb 52%, #d2dce6 100%);
+            --sun-color: #e4d6ab;
+            --sun-halo: rgba(232, 218, 176, 0.52);
+            --cloud-color: rgba(255, 255, 255, 0.54);
+            --bird-color: rgba(54, 72, 92, 0.46);
+            --hill-far: #a8b9ca;
+            --hill-mid: #90a4b8;
+            --hill-near: #788ea4;
+            --horizon-glow: rgba(168, 198, 222, 0.42);
+        }
+
+        :root[data-theme="light"][data-time="evening"] {
+            --bg-gradient:
+                radial-gradient(ellipse 75% 55% at 82% 84%, rgba(208, 152, 156, 0.45) 0%, transparent 64%),
+                radial-gradient(ellipse 70% 55% at 20% 22%, rgba(164, 158, 194, 0.4) 0%, transparent 62%),
+                linear-gradient(170deg, #c6c5d4 0%, #d4cbd4 52%, #d8c6c8 100%);
+            --blob-1: rgba(172, 158, 196, 0.34);
+            --blob-2: rgba(208, 152, 158, 0.32);
+            --blob-3: rgba(186, 160, 180, 0.28);
+            --sun-color: #d69486;
+            --sun-halo: rgba(214, 148, 134, 0.48);
+            --cloud-color: rgba(246, 232, 236, 0.48);
+            --bird-color: rgba(74, 62, 76, 0.42);
+            --hill-far: #afa3b4;
+            --hill-mid: #978ba0;
+            --hill-near: #7e7389;
+            --horizon-glow: rgba(212, 152, 154, 0.44);
+        }
+
+        :root[data-theme="light"][data-time="night"] {
+            --bg-gradient:
+                radial-gradient(ellipse 65% 50% at 84% 16%, rgba(154, 174, 206, 0.42) 0%, transparent 62%),
+                radial-gradient(ellipse 75% 60% at 25% 85%, rgba(114, 134, 166, 0.38) 0%, transparent 65%),
+                linear-gradient(170deg, #98a4b8 0%, #aab5c6 52%, #9da9bd 100%);
+            --blob-1: rgba(124, 144, 178, 0.32);
+            --blob-2: rgba(142, 130, 168, 0.28);
+            --blob-3: rgba(114, 146, 164, 0.28);
+            --cloud-color: rgba(226, 234, 245, 0.26);
+            --hill-far: #8492a8;
+            --hill-mid: #6f7e96;
+            --hill-near: #5a6982;
+            --horizon-glow: rgba(138, 158, 190, 0.34);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, 'Roboto', sans-serif;
+            background: var(--bg-gradient);
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+            color: var(--text-primary);
+            transition: background 0.35s ease, color 0.35s ease;
+        }
+
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-aurora {
+            position: absolute;
+            inset: -25%;
+            background:
+                radial-gradient(ellipse 55% 32% at 30% 42%, var(--aurora-1) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 28% at 70% 56%, var(--aurora-2) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 30% at 48% 72%, var(--aurora-3) 0%, transparent 72%);
+            filter: blur(45px);
+            transform-origin: center;
+            animation: auroraDrift 26s infinite alternate ease-in-out;
+        }
+
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1px);
+            background-size: 28px 28px;
+            -webkit-mask-image: radial-gradient(ellipse 72% 68% at 50% 50%, rgba(0, 0, 0, 0.95) 10%, transparent 82%);
+            mask-image: radial-gradient(ellipse 72% 68% at 50% 50%, rgba(0, 0, 0, 0.95) 10%, transparent 82%);
+        }
+
+        .bg-vignette {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 78% 75% at 50% 50%, transparent 45%, var(--vignette-edge) 100%);
+        }
+
+        .bg-noise {
+            position: absolute;
+            inset: 0;
+            opacity: var(--noise-opacity);
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 180px 180px;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(55px);
+            animation: float 20s infinite ease-in-out;
+            pointer-events: none;
+            transition: background 0.4s ease, opacity 0.4s ease;
+        }
+
+        .blob-1 {
+            width: 560px;
+            height: 560px;
+            background: radial-gradient(circle, var(--blob-1) 0%, transparent 70%);
+            top: -160px;
+            left: -130px;
+        }
+        .blob-2 {
+            width: 480px;
+            height: 480px;
+            background: radial-gradient(circle, var(--blob-2) 0%, transparent 70%);
+            bottom: -140px;
+            right: -110px;
+            animation-delay: -7s;
+        }
+        .blob-3 {
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, var(--blob-3) 0%, transparent 70%);
+            top: 48%;
+            left: 55%;
+            animation-delay: -13s;
+        }
+
+        body.effects-off .blob,
+        body.effects-off .bg-aurora,
+        body.effects-off #weatherCanvas {
+            display: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(28px, -36px) scale(1.06); }
+            66% { transform: translate(-20px, 22px) scale(0.95); }
+        }
+
+        @keyframes auroraDrift {
+            0% { transform: translate(-2%, -1%) rotate(-3deg) scale(1); }
+            50% { transform: translate(2%, 2%) rotate(2deg) scale(1.05); }
+            100% { transform: translate(-1%, 3%) rotate(4deg) scale(1.02); }
+        }
+
+        /* ==================== СЦЕНА ВРЕМЕНИ СУТОК ==================== */
+        .sky-stars {
+            position: absolute;
+            inset: 0 0 32% 0;
+            opacity: 0;
+            transition: opacity 0.9s ease;
+        }
+
+        :root[data-time="night"] .sky-stars { opacity: 1; }
+        :root[data-time="evening"] .sky-stars { opacity: 0.35; }
+        :root[data-time="dawn"] .sky-stars { opacity: 0.22; }
+
+        .sky-star {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--star-color);
+            animation: twinkle var(--twinkle-dur, 4s) infinite ease-in-out;
+            animation-delay: var(--twinkle-delay, 0s);
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.28; transform: scale(0.9); }
+            50% { opacity: 0.95; transform: scale(1.15); }
+        }
+
+        .celestial-sun {
+            position: absolute;
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            background: var(--sun-color);
+            box-shadow:
+                0 0 38px 12px var(--sun-halo),
+                0 0 90px 35px var(--sun-halo);
+            opacity: 0;
+            transform: translate(-50%, 50%) scale(0.85);
+            transition: left 1.1s ease, bottom 1.1s ease, opacity 0.9s ease, transform 1.1s ease, background 0.8s ease;
+        }
+
+        .celestial-sun::after {
+            content: '';
+            position: absolute;
+            inset: -24px;
+            border-radius: 50%;
+            border: 1px solid var(--sun-halo);
+            opacity: 0.55;
+        }
+
+        :root[data-time="dawn"] .celestial-sun {
+            left: 14%;
+            bottom: 20%;
+            opacity: 0.92;
+            transform: translate(-50%, 50%) scale(1.05);
+        }
+
+        :root[data-time="day"] .celestial-sun {
+            left: 82%;
+            bottom: 78%;
+            opacity: 0.9;
+            transform: translate(-50%, 50%) scale(0.92);
+        }
+
+        :root[data-time="evening"] .celestial-sun {
+            left: 82%;
+            bottom: 16%;
+            opacity: 0.88;
+            transform: translate(-50%, 50%) scale(1.1);
+        }
+
+        :root[data-time="night"] .celestial-sun {
+            left: 50%;
+            bottom: -15%;
+            opacity: 0;
+            transform: translate(-50%, 50%) scale(0.75);
+        }
+
+        .celestial-moon {
+            position: absolute;
+            width: 74px;
+            height: 74px;
+            right: 12%;
+            top: 10%;
+            opacity: 0;
+            transform: translateY(20px) scale(0.9);
+            filter: drop-shadow(0 0 22px var(--moon-halo));
+            transition: opacity 0.9s ease, transform 1.1s ease;
+        }
+
+        .celestial-moon svg {
+            width: 100%;
+            height: 100%;
+            fill: var(--moon-color);
+        }
+
+        :root[data-time="night"] .celestial-moon {
+            opacity: 0.92;
+            transform: translateY(0) scale(1);
+        }
+
+        :root[data-time="evening"] .celestial-moon {
+            opacity: 0.24;
+            transform: translateY(8px) scale(0.95);
+        }
+
+        .sky-clouds {
+            position: absolute;
+            inset: 0 0 35% 0;
+            transition: opacity 0.8s ease;
+        }
+
+        :root[data-time="night"] .sky-clouds {
+            opacity: 0.55;
+        }
+
+        .sky-cloud {
+            position: absolute;
+            fill: var(--cloud-color);
+            animation: cloudDrift var(--cloud-dur, 70s) linear infinite;
+            animation-delay: var(--cloud-delay, 0s);
+            transition: fill 0.8s ease;
+        }
+
+        .sky-cloud-1 { width: 220px; top: 12%; left: -240px; --cloud-dur: 76s; --cloud-delay: -18s; }
+        .sky-cloud-2 { width: 170px; top: 24%; left: -200px; --cloud-dur: 94s; --cloud-delay: -52s; opacity: 0.8; }
+        .sky-cloud-3 { width: 260px; top: 8%; left: -280px; --cloud-dur: 112s; --cloud-delay: -75s; opacity: 0.65; }
+
+        @keyframes cloudDrift {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 340px)); }
+        }
+
+        .sky-birds {
+            position: absolute;
+            top: 18%;
+            left: 10%;
+            width: 120px;
+            height: 60px;
+            fill: none;
+            stroke: var(--bird-color);
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            opacity: 0;
+            transition: opacity 0.9s ease, transform 1.2s ease;
+            animation: birdsGlide 24s ease-in-out infinite;
+        }
+
+        :root[data-time="dawn"] .sky-birds,
+        :root[data-time="day"] .sky-birds {
+            opacity: 0.85;
+        }
+
+        :root[data-time="evening"] .sky-birds {
+            opacity: 0.45;
+        }
+
+        @keyframes birdsGlide {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(36px, -14px); }
+        }
+
+        .horizon-glow {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 36vh;
+            background: radial-gradient(ellipse 85% 65% at 50% 90%, var(--horizon-glow) 0%, transparent 72%);
+            transition: background 0.8s ease;
+        }
+
+        .horizon-scene {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -2px;
+            width: 100%;
+            height: 29vh;
+            min-height: 170px;
+            max-height: 310px;
+        }
+
+        .horizon-scene .hill-far { fill: var(--hill-far); transition: fill 0.8s ease; }
+        .horizon-scene .hill-mid { fill: var(--hill-mid); transition: fill 0.8s ease; }
+        .horizon-scene .hill-near { fill: var(--hill-near); transition: fill 0.8s ease; }
+
+        body.effects-off .sky-star,
+        body.effects-off .sky-cloud,
+        body.effects-off .sky-birds {
+            animation: none;
+        }
+
+        body.effects-off .sky-birds,
+        body.effects-off .sky-clouds {
+            opacity: 0.25;
+        }
+
+        #weatherCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.75;
+            transition: opacity 0.4s ease;
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            width: min(650px, 92vw);
+            padding: 46px 40px 40px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .settings-open-btn {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: var(--surface-bg);
+            border: 1px solid var(--surface-border);
+            color: var(--text-secondary);
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            font-size: 1.15rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .settings-open-btn:hover {
+            background: var(--surface-bg-hover);
+            color: var(--text-primary);
+            transform: rotate(25deg);
+        }
+
+        .greeting {
+            font-size: 1.05rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .clock {
+            font-size: 4.25rem;
+            font-weight: 700;
+            margin: 6px 0 4px;
+            letter-spacing: 2px;
+            text-shadow: var(--clock-shadow);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .date {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .search-form {
+            margin-top: 22px;
+            display: flex;
+            align-items: center;
+            background: var(--surface-bg);
+            border: 1px solid var(--surface-border);
+            border-radius: 60px;
+            padding: 6px 8px;
+            transition: all 0.25s ease;
+        }
+
+        .search-form:focus-within {
+            background: var(--surface-bg-focus);
+            border-color: var(--surface-border-focus);
+            box-shadow: var(--focus-shadow);
+        }
+
+        .search-input {
+            flex: 1;
+            background: none;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            padding: 13px 18px;
+            min-width: 0;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .clear-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.45rem;
+            cursor: pointer;
+            padding: 0 10px;
+            display: none;
+            transition: color 0.2s;
+        }
+
+        .clear-btn.visible {
+            display: block;
+        }
+
+        .clear-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .engine-btn {
+            background: var(--surface-bg);
+            border: 1px solid var(--surface-border);
+            border-radius: 999px;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            cursor: pointer;
+            padding: 7px 12px;
+            min-width: 44px;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+
+        .engine-btn:hover {
+            background: var(--surface-bg-hover);
+            color: var(--text-primary);
+        }
+
+        .suggestions {
+            margin-top: 12px;
+            background: var(--surface-bg);
+            border: 1px solid var(--surface-border);
+            border-radius: 16px;
+            padding: 6px 0;
+            display: none;
+            text-align: left;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            max-height: 220px;
+            overflow-y: auto;
+        }
+
+        .suggestions.active {
+            display: block;
+        }
+
+        .suggestions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 18px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--surface-border);
+        }
+
+        .clear-history-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.82rem;
+            transition: color 0.2s;
+        }
+
+        .clear-history-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .suggestion-item {
+            display: flex;
+            align-items: center;
+            padding: 9px 18px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .suggestion-item:hover {
+            background: var(--surface-bg-hover);
+        }
+
+        .suggestion-text {
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .delete-item-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0 4px;
+            margin-left: 8px;
+            transition: color 0.2s;
+        }
+
+        .delete-item-btn:hover {
+            color: var(--danger-color);
+        }
+
+        .hint {
+            margin-top: 18px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .hint kbd {
+            background: var(--kbd-bg);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-family: inherit;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        /* Виджет погоды */
+        .weather-widget {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            flex-wrap: wrap;
+        }
+
+        .weather-icon {
+            font-size: 1.35rem;
+        }
+
+        .weather-temp {
+            font-weight: 600;
+        }
+
+        .weather-desc {
+            color: var(--text-secondary);
+        }
+
+        .weather-city {
+            color: var(--text-secondary);
+            border-bottom: 1px dashed var(--surface-border-focus);
+            cursor: pointer;
+        }
+
+        .change-city-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .change-city-btn:hover {
+            background: var(--surface-bg-hover);
+            color: var(--text-primary);
+        }
+
+        /* Прогноз на несколько дней */
+        .forecast {
+            margin-top: 16px;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .forecast-day {
+            background: var(--surface-bg);
+            border: 1px solid var(--surface-border);
+            border-radius: 14px;
+            padding: 10px 14px;
+            min-width: 84px;
+            text-align: center;
+        }
+
+        .forecast-day-name {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .forecast-day-icon {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+
+        .forecast-day-temp {
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .forecast-day-minmax {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* Модальное окно настроек */
+        .settings-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--modal-backdrop);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 50;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .settings-overlay.open {
+            display: flex;
+        }
+
+        .settings-modal {
+            width: min(460px, 100%);
+            max-height: 90vh;
+            overflow-y: auto;
+            background: var(--modal-bg);
+            border: 1px solid var(--modal-border);
+            border-radius: 22px;
+            padding: 24px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            color: var(--text-primary);
+            text-align: left;
+        }
+
+        .settings-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--surface-border);
+        }
+
+        .settings-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .settings-close-btn {
+            background: var(--surface-bg);
+            border: 1px solid var(--surface-border);
+            color: var(--text-secondary);
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .settings-close-btn:hover {
+            background: var(--surface-bg-hover);
+            color: var(--text-primary);
+        }
+
+        .setting-group {
+            margin-bottom: 18px;
+        }
+
+        .setting-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .setting-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .setting-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .segmented {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            background: var(--surface-bg);
+            border: 1px solid var(--surface-border);
+            border-radius: 12px;
+            padding: 4px;
+        }
+
+        .segmented button {
+            flex: 1 1 auto;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .segmented button:hover {
+            color: var(--text-primary);
+        }
+
+        .segmented button.active {
+            background: var(--accent-bg);
+            border-color: var(--accent-border);
+            color: var(--accent-text);
+            font-weight: 600;
+        }
+
+        .setting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 12px;
+            background: var(--surface-bg);
+            border: 1px solid var(--surface-border);
+            border-radius: 12px;
+        }
+
+        .setting-row-text {
+            font-size: 0.88rem;
+            color: var(--text-primary);
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background: var(--surface-bg-hover);
+            border: 1px solid var(--surface-border);
+            border-radius: 999px;
+            transition: 0.25s;
+        }
+
+        .toggle-slider::before {
+            content: '';
+            position: absolute;
+            height: 18px;
+            width: 18px;
+            left: 2px;
+            top: 2px;
+            background: var(--text-secondary);
+            border-radius: 50%;
+            transition: 0.25s;
+        }
+
+        .toggle-switch input:checked + .toggle-slider {
+            background: var(--accent-bg);
+            border-color: var(--accent-border);
+        }
+
+        .toggle-switch input:checked + .toggle-slider::before {
+            transform: translateX(20px);
+            background: var(--text-primary);
+        }
+
+        .city-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .modal-input {
+            flex: 1;
+            min-width: 0;
+            background: var(--surface-bg);
+            border: 1px solid var(--surface-border);
+            border-radius: 10px;
+            padding: 8px 12px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .modal-input:focus {
+            border-color: var(--surface-border-focus);
+        }
+
+        .btn-secondary {
+            background: var(--surface-bg);
+            border: 1px solid var(--surface-border);
+            color: var(--text-primary);
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-secondary:hover {
+            background: var(--surface-bg-hover);
+        }
+
+        .btn-danger {
+            color: var(--danger-color);
+        }
+
+        .settings-footer {
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1px solid var(--surface-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 480px) {
+            .card { padding: 38px 20px 30px; }
+            .clock { font-size: 3rem; }
+            .search-input { font-size: 1rem; padding: 12px 14px; }
+            .weather-widget { font-size: 0.85rem; }
+            .forecast { gap: 8px; }
+            .forecast-day { padding: 8px 6px; min-width: 72px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-layer">
+        <div class="bg-aurora"></div>
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+
+        <div class="sky-stars" id="skyStars"></div>
+        <div class="celestial-sun"></div>
+        <div class="celestial-moon" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+                <path d="M38.5 8.5A24 24 0 1 0 55.5 44.5 20 20 0 0 1 38.5 8.5Z"/>
+            </svg>
+        </div>
+
+        <div class="sky-clouds" aria-hidden="true">
+            <svg class="sky-cloud sky-cloud-1" viewBox="0 0 200 70">
+                <path d="M35 58h128a22 22 0 0 0 4-43.6A32 32 0 0 0 105 14a28 28 0 0 0-50 10A20 20 0 0 0 35 58Z"/>
+            </svg>
+            <svg class="sky-cloud sky-cloud-2" viewBox="0 0 180 64">
+                <path d="M30 52h116a18 18 0 0 0 3-35.7A26 26 0 0 0 98 14a22 22 0 0 0-40 8A17 17 0 0 0 30 52Z"/>
+            </svg>
+            <svg class="sky-cloud sky-cloud-3" viewBox="0 0 220 76">
+                <path d="M38 64h142a24 24 0 0 0 4-47.6A36 36 0 0 0 116 14a30 30 0 0 0-54 12A21 21 0 0 0 38 64Z"/>
+            </svg>
+        </div>
+
+        <svg class="sky-birds" viewBox="0 0 120 60" aria-hidden="true">
+            <path d="M12 28 Q20 18 28 26 Q36 18 44 28"/>
+            <path d="M56 16 Q62 9 68 15 Q74 9 80 16"/>
+            <path d="M84 36 Q89 30 94 35 Q99 30 104 36"/>
+        </svg>
+
+        <div class="horizon-glow"></div>
+        <svg class="horizon-scene" viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true">
+            <path class="hill-far" d="M0,185 C160,120 310,130 460,170 C620,210 760,105 940,145 C1120,185 1270,115 1440,155 L1440,280 L0,280 Z"/>
+            <path class="hill-mid" d="M0,215 C190,165 360,225 540,185 C730,142 890,215 1090,175 C1240,145 1350,185 1440,198 L1440,280 L0,280 Z"/>
+            <path class="hill-near" d="M0,242 C150,210 260,255 430,228 C580,204 710,258 890,225 C1070,192 1250,248 1440,218 L1440,280 L0,280 Z"/>
+            <g class="hill-near">
+                <polygon points="105,232 114,196 123,232"/>
+                <polygon points="122,235 129,207 136,235"/>
+                <polygon points="1310,235 1320,194 1330,235"/>
+                <polygon points="1328,233 1336,204 1344,233"/>
+                <polygon points="1346,232 1353,210 1360,232"/>
+            </g>
+        </svg>
+
+        <div class="bg-grid"></div>
+        <div class="bg-vignette"></div>
+        <div class="bg-noise"></div>
+    </div>
+    <canvas id="weatherCanvas"></canvas>
+
+    <main class="card">
+        <button class="settings-open-btn" id="openSettingsBtn" type="button" title="Настройки">⚙</button>
+
+        <div class="greeting" id="greeting">Добро пожаловать</div>
+        <div class="clock" id="clock">00:00:00</div>
+        <div class="date" id="date">—</div>
+
+        <form class="search-form" id="searchForm" autocomplete="off">
+            <button class="engine-btn" id="engineBtn" type="button" title="Сменить поисковую систему">G</button>
+            <input
+                class="search-input"
+                id="searchInput"
+                type="text"
+                placeholder="Введите запрос, домен или ссылку..."
+                autofocus
+            >
+            <button class="clear-btn" id="clearBtn" type="button" title="Очистить">×</button>
+        </form>
+
+        <div class="suggestions" id="suggestions">
+            <div class="suggestions-header">
+                <span>История поиска</span>
+                <button class="clear-history-btn" id="clearHistoryBtn" type="button">Очистить всё</button>
+            </div>
+            <div id="suggestionsList"></div>
+        </div>
+
+        <div class="hint">
+            Нажмите <kbd>/</kbd> для быстрого поиска · Ссылка откроется сразу, остальное — через выбранный поисковик
+        </div>
+
+        <div class="weather-widget" id="weatherWidget">
+            <span class="weather-icon" id="weatherIcon">🌡️</span>
+            <span class="weather-temp" id="weatherTemp">--°C</span>
+            <span class="weather-desc" id="weatherDesc">Загрузка...</span>
+            <span class="weather-city" id="weatherCity" title="Нажмите, чтобы сменить город">Ваш город</span>
+            <button class="change-city-btn" id="changeCityBtn" type="button" title="Сменить город">✎</button>
+        </div>
+
+        <div class="forecast" id="forecast"></div>
+    </main>
+
+    <!-- Модальное окно настроек -->
+    <div class="settings-overlay" id="settingsOverlay" aria-hidden="true">
+        <div class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+            <div class="settings-header">
+                <span class="settings-title" id="settingsTitle">Настройки страницы</span>
+                <button class="settings-close-btn" id="closeSettingsBtn" type="button" title="Закрыть">×</button>
+            </div>
+
+            <div class="setting-group">
+                <span class="setting-label">Тип темы</span>
+                <div class="segmented" id="themeSegmented">
+                    <button type="button" data-theme-value="dark">Более тёмная</button>
+                    <button type="button" data-theme-value="light">Более светлая</button>
+                </div>
+                <div class="setting-sub">Обе темы выполнены в спокойных, приглушённых тонах.</div>
+            </div>
+
+            <div class="setting-group">
+                <span class="setting-label">Время суток на фоне</span>
+                <div class="segmented" id="timeModeSegmented">
+                    <button type="button" data-time-mode="auto">Авто</button>
+                    <button type="button" data-time-mode="dawn">Рассвет</button>
+                    <button type="button" data-time-mode="day">День</button>
+                    <button type="button" data-time-mode="evening">Вечер</button>
+                    <button type="button" data-time-mode="night">Ночь</button>
+                </div>
+                <div class="setting-sub">Меняет небо, солнце/луну, звёзды и силуэты гор на фоне.</div>
+            </div>
+
+            <div class="setting-group">
+                <span class="setting-label">История поиска</span>
+                <div class="segmented" id="historyModeSegmented">
+                    <button type="button" data-history-mode="off">Отключена</button>
+                    <button type="button" data-history-mode="focus">При фокусе</button>
+                    <button type="button" data-history-mode="always">Всегда</button>
+                </div>
+                <div class="setting-sub" id="historyStatusText">История сохраняется в localStorage браузера.</div>
+            </div>
+
+            <div class="setting-group">
+                <span class="setting-label">Поисковая система</span>
+                <div class="segmented" id="engineSegmented">
+                    <button type="button" data-engine-index="0">Google</button>
+                    <button type="button" data-engine-index="1">DuckDuckGo</button>
+                    <button type="button" data-engine-index="2">Яндекс</button>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <div class="setting-row">
+                    <span class="setting-row-text">Автопоиск при вводе текста</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="autoSearchToggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <div class="setting-row">
+                    <span class="setting-row-text">Фоновые эффекты и анимация погоды</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="effectsToggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label class="setting-label" for="cityInput">Город для погоды</label>
+                <div class="city-row">
+                    <input class="modal-input" id="cityInput" type="text" placeholder="Автоопределение (оставьте пустым)">
+                    <button class="btn-secondary" id="saveCityBtn" type="button">Применить</button>
+                    <button class="btn-secondary" id="autoCityBtn" type="button">Авто</button>
+                </div>
+            </div>
+
+            <div class="settings-footer">
+                <button class="btn-secondary btn-danger" id="modalClearHistoryBtn" type="button">Очистить историю</button>
+                <button class="btn-secondary" id="resetSettingsBtn" type="button">Сбросить настройки</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== ЭЛЕМЕНТЫ ====================
+        const greetingEl = document.getElementById('greeting');
+        const clockEl = document.getElementById('clock');
+        const dateEl = document.getElementById('date');
+        const weatherIcon = document.getElementById('weatherIcon');
+        const weatherTemp = document.getElementById('weatherTemp');
+        const weatherDesc = document.getElementById('weatherDesc');
+        const weatherCity = document.getElementById('weatherCity');
+        const changeCityBtn = document.getElementById('changeCityBtn');
+        const forecastEl = document.getElementById('forecast');
+        const searchForm = document.getElementById('searchForm');
+        const searchInput = document.getElementById('searchInput');
+        const clearBtn = document.getElementById('clearBtn');
+        const engineBtn = document.getElementById('engineBtn');
+        const suggestionsEl = document.getElementById('suggestions');
+        const suggestionsList = document.getElementById('suggestionsList');
+        const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+        const canvas = document.getElementById('weatherCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Элементы настроек
+        const openSettingsBtn = document.getElementById('openSettingsBtn');
+        const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+        const settingsOverlay = document.getElementById('settingsOverlay');
+        const themeButtons = document.querySelectorAll('#themeSegmented button');
+        const timeModeButtons = document.querySelectorAll('#timeModeSegmented button');
+        const historyModeButtons = document.querySelectorAll('#historyModeSegmented button');
+        const skyStarsEl = document.getElementById('skyStars');
+        const historyStatusText = document.getElementById('historyStatusText');
+        const engineButtons = document.querySelectorAll('#engineSegmented button');
+        const autoSearchToggle = document.getElementById('autoSearchToggle');
+        const effectsToggle = document.getElementById('effectsToggle');
+        const cityInput = document.getElementById('cityInput');
+        const saveCityBtn = document.getElementById('saveCityBtn');
+        const autoCityBtn = document.getElementById('autoCityBtn');
+        const modalClearHistoryBtn = document.getElementById('modalClearHistoryBtn');
+        const resetSettingsBtn = document.getElementById('resetSettingsBtn');
+
+        // ==================== НАСТРОЙКИ (localStorage) ====================
+        const SETTINGS_KEY = 'test2_settings';
+        const HISTORY_KEY = 'search_history';
+        const CITY_KEY = 'weather_city';
+        const MAX_HISTORY = 10;
+
+        const DEFAULT_SETTINGS = {
+            theme: 'dark',          // 'dark' | 'light'
+            timeMode: 'auto',       // 'auto' | 'dawn' | 'day' | 'evening' | 'night'
+            historyMode: 'focus',   // 'off' | 'focus' | 'always'
+            engineIndex: 0,         // 0: Google, 1: DuckDuckGo, 2: Яндекс
+            autoSearch: true,       // true | false
+            effects: true           // true | false
+        };
+
+        function loadSettings() {
+            try {
+                const raw = localStorage.getItem(SETTINGS_KEY);
+                if (!raw) return { ...DEFAULT_SETTINGS };
+                const parsed = JSON.parse(raw);
+                return {
+                    theme: parsed.theme === 'light' ? 'light' : 'dark',
+                    timeMode: ['auto', 'dawn', 'day', 'evening', 'night'].includes(parsed.timeMode) ? parsed.timeMode : 'auto',
+                    historyMode: ['off', 'focus', 'always'].includes(parsed.historyMode) ? parsed.historyMode : 'focus',
+                    engineIndex: Number.isInteger(parsed.engineIndex) && parsed.engineIndex >= 0 && parsed.engineIndex < 3 ? parsed.engineIndex : 0,
+                    autoSearch: typeof parsed.autoSearch === 'boolean' ? parsed.autoSearch : true,
+                    effects: typeof parsed.effects === 'boolean' ? parsed.effects : true
+                };
+            } catch {
+                return { ...DEFAULT_SETTINGS };
+            }
+        }
+
+        function saveSettings(nextSettings) {
+            try {
+                localStorage.setItem(SETTINGS_KEY, JSON.stringify(nextSettings));
+            } catch {}
+        }
+
+        let settings = loadSettings();
+
+        // ==================== ПОИСКОВЫЕ СИСТЕМЫ ====================
+        const searchEngines = [
+            { name: 'Google', url: 'https://www.google.com/search?q=', short: 'G' },
+            { name: 'DuckDuckGo', url: 'https://duckduckgo.com/?q=', short: 'DDG' },
+            { name: 'Яндекс', url: 'https://yandex.ru/search/?text=', short: 'Я' }
+        ];
+
+        function updateEngineButton() {
+            const engine = searchEngines[settings.engineIndex] || searchEngines[0];
+            engineBtn.textContent = engine.short;
+            engineBtn.title = 'Поиск: ' + engine.name;
+        }
+
+        engineBtn.addEventListener('click', () => {
+            settings.engineIndex = (settings.engineIndex + 1) % searchEngines.length;
+            saveSettings(settings);
+            applySettingsUI();
+        });
+
+        // ==================== ПРИМЕНЕНИЕ НАСТРОЕК ====================
+        function getCssVar(name) {
+            return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        }
+
+        function resolveTimePhase(hour = new Date().getHours()) {
+            if (settings.timeMode !== 'auto') return settings.timeMode;
+            if (hour >= 5 && hour < 11) return 'dawn';
+            if (hour >= 11 && hour < 18) return 'day';
+            if (hour >= 18 && hour < 23) return 'evening';
+            return 'night';
+        }
+
+        function applyTimePhase() {
+            document.documentElement.setAttribute('data-time', resolveTimePhase());
+        }
+
+        function initStars() {
+            if (!skyStarsEl || skyStarsEl.childElementCount > 0) return;
+            const frag = document.createDocumentFragment();
+            const count = 48;
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('span');
+                star.className = 'sky-star';
+                const size = (1 + (i % 3) * 0.7).toFixed(1);
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${(Math.sin(i * 19.3) * 0.5 + 0.5) * 96 + 2}%`;
+                star.style.top = `${(Math.cos(i * 31.7) * 0.5 + 0.5) * 86 + 3}%`;
+                star.style.setProperty('--twinkle-dur', `${(3 + (i % 5) * 1.1).toFixed(1)}s`);
+                star.style.setProperty('--twinkle-delay', `${(-(i % 7) * 0.7).toFixed(1)}s`);
+                frag.appendChild(star);
+            }
+            skyStarsEl.appendChild(frag);
+        }
+
+        function applySettings() {
+            document.documentElement.setAttribute('data-theme', settings.theme);
+            applyTimePhase();
+            document.body.classList.toggle('effects-off', !settings.effects);
+            updateEngineButton();
+            applySettingsUI();
+
+            if (!settings.effects) {
+                stopWeatherAnimation();
+            } else if (lastWeatherType !== 'none') {
+                startWeatherAnimation(lastWeatherType);
+            }
+
+            syncSuggestionsVisibility();
+        }
+
+        function applySettingsUI() {
+            themeButtons.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.themeValue === settings.theme);
+            });
+            timeModeButtons.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.timeMode === settings.timeMode);
+            });
+            historyModeButtons.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.historyMode === settings.historyMode);
+            });
+            engineButtons.forEach(btn => {
+                btn.classList.toggle('active', Number(btn.dataset.engineIndex) === settings.engineIndex);
+            });
+            autoSearchToggle.checked = settings.autoSearch;
+            effectsToggle.checked = settings.effects;
+
+            const count = getHistory().length;
+            if (settings.historyMode === 'off') {
+                historyStatusText.textContent = 'Сохранение и показ истории отключены.';
+            } else if (settings.historyMode === 'focus') {
+                historyStatusText.textContent = `История (${count}) показывается при клике на строку поиска.`;
+            } else {
+                historyStatusText.textContent = `История (${count}) всегда отображается под строкой поиска.`;
+            }
+            modalClearHistoryBtn.textContent = `Очистить историю (${count})`;
+
+            try {
+                cityInput.value = localStorage.getItem(CITY_KEY) || '';
+            } catch {
+                cityInput.value = '';
+            }
+        }
+
+        // ==================== МОДАЛЬНОЕ ОКНО НАСТРОЕК ====================
+        function isSettingsOpen() {
+            return settingsOverlay.classList.contains('open');
+        }
+
+        function openSettings() {
+            applySettingsUI();
+            settingsOverlay.classList.add('open');
+            settingsOverlay.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeSettings() {
+            settingsOverlay.classList.remove('open');
+            settingsOverlay.setAttribute('aria-hidden', 'true');
+        }
+
+        openSettingsBtn.addEventListener('click', openSettings);
+        closeSettingsBtn.addEventListener('click', closeSettings);
+        settingsOverlay.addEventListener('click', (e) => {
+            if (e.target === settingsOverlay) closeSettings();
+        });
+
+        themeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                settings.theme = btn.dataset.themeValue;
+                saveSettings(settings);
+                applySettings();
+            });
+        });
+
+        timeModeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                settings.timeMode = btn.dataset.timeMode;
+                saveSettings(settings);
+                applySettings();
+            });
+        });
+
+        historyModeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                settings.historyMode = btn.dataset.historyMode;
+                saveSettings(settings);
+                applySettings();
+            });
+        });
+
+        engineButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                settings.engineIndex = Number(btn.dataset.engineIndex);
+                saveSettings(settings);
+                applySettings();
+            });
+        });
+
+        autoSearchToggle.addEventListener('change', () => {
+            settings.autoSearch = autoSearchToggle.checked;
+            if (!settings.autoSearch) clearTimeout(searchTimeout);
+            saveSettings(settings);
+        });
+
+        effectsToggle.addEventListener('change', () => {
+            settings.effects = effectsToggle.checked;
+            saveSettings(settings);
+            applySettings();
+        });
+
+        saveCityBtn.addEventListener('click', () => {
+            const city = cityInput.value.trim();
+            if (!city) {
+                try { localStorage.removeItem(CITY_KEY); } catch {}
+                initWeatherAuto();
+            } else {
+                fetchWeatherByCity(city);
+            }
+        });
+
+        cityInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                saveCityBtn.click();
+            }
+        });
+
+        autoCityBtn.addEventListener('click', () => {
+            cityInput.value = '';
+            try { localStorage.removeItem(CITY_KEY); } catch {}
+            initWeatherAuto();
+        });
+
+        modalClearHistoryBtn.addEventListener('click', () => {
+            clearHistory();
+            applySettingsUI();
+        });
+
+        resetSettingsBtn.addEventListener('click', () => {
+            settings = { ...DEFAULT_SETTINGS };
+            saveSettings(settings);
+            applySettings();
+        });
+
+        // ==================== ВРЕМЯ И ДАТА ====================
+        function updateDateTime() {
+            const now = new Date();
+            const hours = now.getHours();
+
+            let greeting = 'Доброй ночи';
+            if (hours >= 5 && hours < 12) greeting = 'Доброе утро';
+            else if (hours >= 12 && hours < 18) greeting = 'Добрый день';
+            else if (hours >= 18 && hours < 23) greeting = 'Добрый вечер';
+
+            greetingEl.textContent = greeting;
+            clockEl.textContent = now.toLocaleTimeString('ru-RU', {
+                hour: '2-digit', minute: '2-digit', second: '2-digit'
+            });
+            dateEl.textContent = now.toLocaleDateString('ru-RU', {
+                weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+            });
+        }
+
+        // ==================== ОЧИСТКА ПОЛЯ ====================
+        function toggleClearButton() {
+            clearBtn.classList.toggle('visible', searchInput.value.length > 0);
+        }
+
+        clearBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            toggleClearButton();
+            searchInput.focus();
+            syncSuggestionsVisibility();
+        });
+
+        searchInput.addEventListener('input', toggleClearButton);
+
+        // ==================== ИСТОРИЯ ПОИСКА ====================
+        function getHistory() {
+            try {
+                const data = localStorage.getItem(HISTORY_KEY);
+                return data ? JSON.parse(data) : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveHistory(history) {
+            try {
+                localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+            } catch {}
+        }
+
+        function addToHistory(query) {
+            if (!query || settings.historyMode === 'off') return;
+            let history = getHistory();
+            history = history.filter(item => item !== query);
+            history.unshift(query);
+            if (history.length > MAX_HISTORY) history = history.slice(0, MAX_HISTORY);
+            saveHistory(history);
+            syncSuggestionsVisibility();
+            applySettingsUI();
+        }
+
+        function deleteHistoryItem(query) {
+            let history = getHistory();
+            history = history.filter(item => item !== query);
+            saveHistory(history);
+            syncSuggestionsVisibility();
+            applySettingsUI();
+        }
+
+        function clearHistory() {
+            saveHistory([]);
+            syncSuggestionsVisibility();
+            applySettingsUI();
+        }
+
+        function renderSuggestions(history) {
+            suggestionsList.innerHTML = '';
+            if (settings.historyMode === 'off' || history.length === 0) {
+                suggestionsEl.classList.remove('active');
+                return;
+            }
+            history.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'suggestion-item';
+
+                const textSpan = document.createElement('span');
+                textSpan.className = 'suggestion-text';
+                textSpan.textContent = item;
+                textSpan.addEventListener('click', () => {
+                    searchInput.value = item;
+                    toggleClearButton();
+                    hideSuggestions();
+                    clearTimeout(searchTimeout);
+                    searchForm.requestSubmit();
+                });
+
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'delete-item-btn';
+                deleteBtn.type = 'button';
+                deleteBtn.textContent = '×';
+                deleteBtn.title = 'Удалить из истории';
+                deleteBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    deleteHistoryItem(item);
+                });
+
+                div.appendChild(textSpan);
+                div.appendChild(deleteBtn);
+                suggestionsList.appendChild(div);
+            });
+            suggestionsEl.classList.add('active');
+        }
+
+        function syncSuggestionsVisibility() {
+            if (settings.historyMode === 'off') {
+                hideSuggestions();
+                return;
+            }
+            if (settings.historyMode === 'always' || document.activeElement === searchInput) {
+                renderSuggestions(getHistory());
+            } else {
+                hideSuggestions();
+            }
+        }
+
+        function hideSuggestions() {
+            suggestionsEl.classList.remove('active');
+        }
+
+        searchInput.addEventListener('focus', () => {
+            if (settings.historyMode !== 'off') {
+                renderSuggestions(getHistory());
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (settings.historyMode === 'focus' &&
+                !searchForm.contains(e.target) &&
+                !suggestionsEl.contains(e.target)) {
+                hideSuggestions();
+            }
+        });
+
+        clearHistoryBtn.addEventListener('click', clearHistory);
+
+        // ==================== ОБРАБОТКА ФОРМЫ ====================
+        function isURL(value) {
+            const trimmed = value.trim();
+            if (!trimmed || /\s/.test(trimmed)) return false;
+            if (/^[a-zA-Z][a-zA-Z\d+\-.]*:\/\//.test(trimmed)) return true;
+            if (/^localhost(?:[:/]\S*)?$/i.test(trimmed)) return true;
+            const domainPattern = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}(?::\d{1,5})?(?:[/?#]\S*)?$/i;
+            if (domainPattern.test(trimmed)) return true;
+            const ipPattern = /^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?::\d{1,5})?(?:[/?#]\S*)?$/;
+            if (ipPattern.test(trimmed)) return true;
+            return false;
+        }
+
+        function normalizeURL(value) {
+            let url = value.trim();
+            if (!/^[a-zA-Z][a-zA-Z\d+\-.]*:\/\//.test(url)) {
+                url = 'https://' + url;
+            }
+            return url;
+        }
+
+        function performSearch(query) {
+            if (!query) return;
+            if (isURL(query)) {
+                window.location.href = normalizeURL(query);
+            } else {
+                addToHistory(query);
+                const engine = searchEngines[settings.engineIndex] || searchEngines[0];
+                window.location.href = engine.url + encodeURIComponent(query);
+            }
+        }
+
+        let searchTimeout;
+        searchInput.addEventListener('input', () => {
+            clearTimeout(searchTimeout);
+            if (!settings.autoSearch) return;
+            const value = searchInput.value.trim();
+            if (value) {
+                searchTimeout = setTimeout(() => {
+                    performSearch(value);
+                }, 800);
+            }
+        });
+
+        searchForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            clearTimeout(searchTimeout);
+            const query = searchInput.value.trim();
+            if (query) {
+                performSearch(query);
+            }
+        });
+
+        // Глобальная вставка текста — не перехватываем, если открыты настройки или фокус в другом поле
+        document.addEventListener('paste', (event) => {
+            if (isSettingsOpen()) return;
+            const active = document.activeElement;
+            if (active && active !== searchInput && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) {
+                return;
+            }
+            event.preventDefault();
+            const clipboardData = event.clipboardData || window.clipboardData;
+            const text = (clipboardData.getData('Text') || '').trim();
+            if (text) {
+                searchInput.value = text;
+                toggleClearButton();
+                clearTimeout(searchTimeout);
+            }
+        });
+
+        // Горячие клавиши
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                if (isSettingsOpen()) {
+                    closeSettings();
+                    return;
+                }
+                if (document.activeElement === searchInput) {
+                    searchInput.blur();
+                    if (settings.historyMode === 'focus') hideSuggestions();
+                }
+                return;
+            }
+
+            if (isSettingsOpen()) return;
+
+            const active = document.activeElement;
+            if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) return;
+
+            if (event.key === '/') {
+                event.preventDefault();
+                searchInput.focus();
+                return;
+            }
+            if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+                searchInput.focus();
+            }
+        });
+
+        // ==================== ПОГОДА И АНИМАЦИЯ ====================
+        let lastWeatherType = 'none';
+        let currentWeatherType = 'none';
+        let animationFrame = null;
+        let raindrops = [];
+        let snowflakes = [];
+        let lightningFlash = 0;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function startWeatherAnimation(type) {
+            lastWeatherType = type;
+            stopWeatherAnimation(false);
+            if (!settings.effects || type === 'none') return;
+
+            currentWeatherType = type;
+            if (type === 'rain' || type === 'thunderstorm') {
+                raindrops = [];
+                const count = Math.floor(canvas.width * canvas.height / 7500);
+                for (let i = 0; i < count; i++) {
+                    raindrops.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        length: 10 + Math.random() * 18,
+                        speed: 7 + Math.random() * 10,
+                        opacity: 0.25 + Math.random() * 0.4
+                    });
+                }
+                animationFrame = requestAnimationFrame(drawRain);
+            } else if (type === 'snow') {
+                snowflakes = [];
+                const count = Math.floor(canvas.width * canvas.height / 11000);
+                for (let i = 0; i < count; i++) {
+                    snowflakes.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        radius: 1.8 + Math.random() * 2.5,
+                        speed: 0.5 + Math.random() * 1.2,
+                        drift: Math.random() * 0.5 - 0.25,
+                        opacity: 0.4 + Math.random() * 0.45
+                    });
+                }
+                animationFrame = requestAnimationFrame(drawSnow);
+            }
+        }
+
+        function stopWeatherAnimation(resetLast = true) {
+            if (animationFrame) {
+                cancelAnimationFrame(animationFrame);
+                animationFrame = null;
+            }
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            currentWeatherType = 'none';
+            if (resetLast) lastWeatherType = 'none';
+        }
+
+        function drawRain() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = getCssVar('--rain-color') || 'rgba(205, 215, 230, 0.45)';
+            ctx.lineWidth = 1;
+
+            raindrops.forEach(drop => {
+                ctx.beginPath();
+                ctx.moveTo(drop.x, drop.y);
+                ctx.lineTo(drop.x - 1, drop.y + drop.length);
+                ctx.globalAlpha = drop.opacity;
+                ctx.stroke();
+                ctx.globalAlpha = 1;
+
+                drop.y += drop.speed;
+                if (drop.y > canvas.height) {
+                    drop.y = -drop.length;
+                    drop.x = Math.random() * canvas.width;
+                }
+            });
+
+            if (currentWeatherType === 'thunderstorm') {
+                if (Math.random() < 0.004) {
+                    lightningFlash = 1.0;
+                }
+                if (lightningFlash > 0) {
+                    const rgb = getCssVar('--lightning-color') || '210, 220, 235';
+                    ctx.fillStyle = `rgba(${rgb}, ${lightningFlash * 0.14})`;
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    lightningFlash *= 0.9;
+                    if (lightningFlash < 0.05) lightningFlash = 0;
+                }
+            }
+
+            animationFrame = requestAnimationFrame(drawRain);
+        }
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = getCssVar('--snow-color') || 'rgba(220, 228, 240, 0.65)';
+
+            snowflakes.forEach(flake => {
+                ctx.beginPath();
+                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                ctx.globalAlpha = flake.opacity;
+                ctx.fill();
+                ctx.globalAlpha = 1;
+
+                flake.y += flake.speed;
+                flake.x += flake.drift;
+                if (flake.y > canvas.height + flake.radius) {
+                    flake.y = -flake.radius;
+                    flake.x = Math.random() * canvas.width;
+                }
+                if (flake.x > canvas.width + flake.radius) flake.x = -flake.radius;
+                if (flake.x < -flake.radius) flake.x = canvas.width + flake.radius;
+            });
+
+            animationFrame = requestAnimationFrame(drawSnow);
+        }
+
+        function mapWeatherCode(code) {
+            if (code === 0) return { type: 'none', desc: 'Ясно', icon: '☀️' };
+            if (code >= 1 && code <= 2) return { type: 'none', desc: 'Малооблачно', icon: '🌤️' };
+            if (code === 3) return { type: 'none', desc: 'Облачно', icon: '☁️' };
+            if (code >= 45 && code <= 48) return { type: 'none', desc: 'Туман', icon: '🌫️' };
+            if (code >= 51 && code <= 57) return { type: 'rain', desc: 'Морось', icon: '🌦️' };
+            if (code >= 61 && code <= 67) return { type: 'rain', desc: 'Дождь', icon: '🌧️' };
+            if (code >= 71 && code <= 77) return { type: 'snow', desc: 'Снег', icon: '🌨️' };
+            if (code >= 80 && code <= 82) return { type: 'rain', desc: 'Ливень', icon: '🌧️' };
+            if (code >= 85 && code <= 86) return { type: 'snow', desc: 'Снегопад', icon: '❄️' };
+            if (code >= 95) return { type: 'thunderstorm', desc: 'Гроза', icon: '⛈️' };
+            return { type: 'none', desc: 'Неизвестно', icon: '🌡️' };
+        }
+
+        function updateWeatherUI(city, temp, weather) {
+            weatherIcon.textContent = weather.icon;
+            weatherTemp.textContent = `${temp}°C`;
+            weatherDesc.textContent = weather.desc;
+            weatherCity.textContent = city;
+        }
+
+        function renderForecast(dailyData) {
+            forecastEl.innerHTML = '';
+            if (!dailyData || !dailyData.time || dailyData.time.length === 0) return;
+
+            const daysCount = Math.min(dailyData.time.length, 3);
+            const date = new Date();
+            const formatter = new Intl.DateTimeFormat('ru-RU', { weekday: 'short' });
+
+            for (let i = 0; i < daysCount; i++) {
+                const dayDate = new Date(date);
+                dayDate.setDate(date.getDate() + i);
+                const dayName = i === 0 ? 'Сегодня' : formatter.format(dayDate);
+
+                const weatherCode = dailyData.weathercode[i];
+                const maxTemp = Math.round(dailyData.temperature_2m_max[i]);
+                const minTemp = Math.round(dailyData.temperature_2m_min[i]);
+                const weather = mapWeatherCode(weatherCode);
+
+                const dayDiv = document.createElement('div');
+                dayDiv.className = 'forecast-day';
+                dayDiv.innerHTML = `
+                    <div class="forecast-day-name">${dayName}</div>
+                    <div class="forecast-day-icon">${weather.icon}</div>
+                    <div class="forecast-day-temp">${maxTemp}°C</div>
+                    <div class="forecast-day-minmax">мин ${minTemp}°C</div>
+                `;
+                forecastEl.appendChild(dayDiv);
+            }
+        }
+
+        async function fetchWeatherByCoords(lat, lon, cityName = null) {
+            try {
+                const response = await fetch(
+                    `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
+                    `&current_weather=true&daily=temperature_2m_max,temperature_2m_min,weathercode&forecast_days=3&timezone=auto`
+                );
+                if (!response.ok) throw new Error('Weather API error');
+                const data = await response.json();
+
+                const temp = Math.round(data.current_weather.temperature);
+                const weatherCode = data.current_weather.weathercode;
+                const weather = mapWeatherCode(weatherCode);
+
+                let city = cityName || 'Ваш город';
+                if (!cityName) {
+                    try {
+                        const geoRes = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=ru`);
+                        const geoData = await geoRes.json();
+                        city = geoData.address?.city || geoData.address?.town || geoData.address?.village || geoData.address?.county || 'Ваш город';
+                    } catch {}
+                }
+
+                updateWeatherUI(city, temp, weather);
+                startWeatherAnimation(weather.type);
+                renderForecast(data.daily);
+            } catch {
+                updateWeatherUI('—', '—', { type: 'none', desc: 'Не удалось получить погоду', icon: '🌡️' });
+                stopWeatherAnimation();
+                forecastEl.innerHTML = '';
+            }
+        }
+
+        async function fetchWeatherByCity(cityName) {
+            try {
+                const geoRes = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(cityName)}&limit=1&accept-language=ru`);
+                if (!geoRes.ok) throw new Error('Geocoding error');
+                const geoData = await geoRes.json();
+                if (geoData && geoData.length > 0) {
+                    const { lat, lon, display_name } = geoData[0];
+                    try { localStorage.setItem(CITY_KEY, cityName.trim()); } catch {}
+                    applySettingsUI();
+                    await fetchWeatherByCoords(lat, lon, display_name.split(',')[0] || cityName);
+                } else {
+                    alert('Город не найден. Попробуйте ещё раз.');
+                }
+            } catch {
+                alert('Ошибка при поиске города. Попробуйте ещё раз.');
+            }
+        }
+
+        function openCitySettings() {
+            openSettings();
+            cityInput.focus();
+        }
+
+        changeCityBtn.addEventListener('click', openCitySettings);
+        weatherCity.addEventListener('click', openCitySettings);
+
+        function initWeatherAuto() {
+            if ('geolocation' in navigator) {
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => {
+                        fetchWeatherByCoords(pos.coords.latitude, pos.coords.longitude);
+                    },
+                    () => {
+                        getLocationByIP();
+                    },
+                    { timeout: 5000 }
+                );
+            } else {
+                getLocationByIP();
+            }
+        }
+
+        function getLocationByIP() {
+            fetch('https://ipinfo.io/json')
+                .then(res => res.json())
+                .then(data => {
+                    const loc = data.loc;
+                    if (loc) {
+                        const [lat, lon] = loc.split(',').map(Number);
+                        fetchWeatherByCoords(lat, lon);
+                    } else {
+                        updateWeatherUI('—', '—', { type: 'none', desc: 'Геолокация недоступна', icon: '🌡️' });
+                        forecastEl.innerHTML = '';
+                    }
+                })
+                .catch(() => {
+                    updateWeatherUI('—', '—', { type: 'none', desc: 'Геолокация недоступна', icon: '🌡️' });
+                    forecastEl.innerHTML = '';
+                });
+        }
+
+        function initWeather() {
+            let savedCity = '';
+            try { savedCity = localStorage.getItem(CITY_KEY) || ''; } catch {}
+            if (savedCity) {
+                fetchWeatherByCity(savedCity);
+            } else {
+                initWeatherAuto();
+            }
+        }
+
+        // ==================== ИНИЦИАЛИЗАЦИЯ ====================
+        initStars();
+        applySettings();
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+        setInterval(applyTimePhase, 60000);
+        toggleClearButton();
+        initWeather();
+    </script>
+</body>
+</html>
